@@ -21,10 +21,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
-
-      - name: chmod +x gradlew
-        run: chmod +x gradlew
 
       - name: Download Whisper model
         run: |
@@ -33,7 +29,12 @@ jobs:
             "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin"
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.7
+          fi
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
