@@ -1,0 +1,3 @@
+/var/minis/workspace/VoiceNotesApp/app/src/main/cpp/build_jni_host/CMakeFiles/whisper_jni.dir
+/var/minis/workspace/VoiceNotesApp/app/src/main/cpp/build_jni_host/CMakeFiles/edit_cache.dir
+/var/minis/workspace/VoiceNotesApp/app/src/main/cpp/build_jni_host/CMakeFiles/rebuild_cache.dir

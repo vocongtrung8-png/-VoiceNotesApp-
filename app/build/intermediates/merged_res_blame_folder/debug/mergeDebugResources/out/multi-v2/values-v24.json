@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.voicenotes.app-mergeDebugResources-66:/values-v24/values-v24.xml",
+            "map": [
+                {
+                    "source": "/root/.gradle/caches/transforms-4/c78c4fea31a0133b33a7f866b8dbd748/transformed/appcompat-1.2.0/res/values-v24/values-v24.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,212",
+                        "endColumns": "156,134",
+                        "endOffsets": "207,342"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,1 @@
+/usr/bin/aarch64-linux-gnu-g++ -fPIC -O3 -DNDEBUG -shared -Wl,-soname,libwhisper_jni.so -o libwhisper_jni.so CMakeFiles/whisper_jni.dir/src/whisper_jni.cpp.o  /var/minis/workspace/VoiceNotesApp/app/src/main/cpp/../jniLibs/arm64-v8a/libwhisper.a 
