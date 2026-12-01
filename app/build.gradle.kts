@@ -17,36 +17,31 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0.0"
-        // Note: minSdk/targetSdk from libs.versions.toml are strings, using hardcoded here for compatibility
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
         }
-        // NDK configuration
         ndk {
             abiFilters.add("arm64-v8a")
         }
+        externalNativeBuild {
+            cmake {
+                arguments("-DANDROID_STL=c++_shared")
+            }
+        }
     }
 
-    // CMake configuration (optional - skip if NDK not working)
     externalNativeBuild {
         cmake {
-            path "src/main/cpp/CMakeLists.txt"
-            version "3.22.1"
-            arguments "-DANDROID_STL=c++_shared"
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
         }
     }
 
-    // Include prebuilt native libraries
     sourceSets {
-        main {
-            jniLibs.srcDirs += "src/main/jniLibs"
+        getByName("main") {
+            jniLibs.srcDir("src/main/jniLibs")
         }
-    }
-
-    // Skip native build in environments without working NDK
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-        // Continue even if native build fails
     }
 
     buildTypes {
@@ -74,7 +69,10 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1,LICENSE,LICENSE.txt,NOTICE,NOTICE.txt}"
         }
     }
-    namespace = "com.voicenotes.app"
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    // Kotlin compile task configuration
 }
 
 dependencies {
